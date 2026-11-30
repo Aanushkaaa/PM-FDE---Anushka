@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breltz returns view: prototype</title>
+<style>
+:root{--bg:#f6f2ea;--fg:#1f1d1a;--mut:#6b655b;--rule:#d8d1c3;--acc:#a8431f;--ok:#2f6b3f;--soft:#ece6d8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a17;--fg:#ece7dc;--mut:#a39c8e;--rule:#3a372f;--acc:#e0805a;--ok:#7fc08e;--soft:#26241f}}
+:root[data-theme="dark"]{--bg:#1b1a17;--fg:#ece7dc;--mut:#a39c8e;--rule:#3a372f;--acc:#e0805a;--ok:#7fc08e;--soft:#26241f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Helvetica Neue",Arial,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;margin:0}
+h1{font-size:28px;line-height:1.2}
+h2{font-size:21px;margin:28px 0 6px}
+h3{font-size:16px;font-weight:bold;margin:18px 0 4px}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+nav{display:flex;gap:22px;border-bottom:1px solid var(--rule);margin:18px 0 22px;overflow-x:auto}
+nav a{padding:8px 0;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+nav a.on{color:var(--fg);border-color:var(--acc)}
+.tag{font-size:12px;border:1px solid var(--rule);padding:2px 7px;color:var(--mut)}
+.note{border-left:3px solid var(--acc);padding:4px 12px;margin:14px 0;background:var(--soft)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:normal}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:var(--acc)} .good{color:var(--ok)}
+.kp{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:14px 0}
+.kp div{flex:1 1 150px;padding:10px 14px 10px 0}
+.kp b{display:block;font:24px Georgia,serif;font-weight:normal}
+.bar{display:flex;align-items:center;gap:10px;margin:5px 0}
+.bar span.l{width:210px;flex:none;font-size:14px}
+.bar i{display:block;height:12px;background:var(--acc)}
+.bar span.v{font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.bar span.l{width:130px}}
+.chk{border:1px solid var(--rule);padding:12px 14px;margin:10px 0}
+.chk .st{font-size:12px;font-weight:bold;letter-spacing:.04em}
+.phone{width:290px;margin:0 auto;border:1px solid var(--fg);border-radius:22px;padding:18px 16px;min-height:470px;background:var(--bg)}
+.phone h3{font-size:17px;margin-top:0}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid var(--rule);padding:9px 10px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--fg)}
+.btn{font:inherit;background:var(--fg);color:var(--bg);border:0;padding:9px 14px;margin:6px 6px 0 0;cursor:pointer}
+.btn.alt{background:none;color:var(--fg);border:1px solid var(--fg)}
+.hid{display:none}
+.steps{display:flex;flex-wrap:wrap;border:1px solid var(--rule);margin:14px 0}
+.steps div{flex:1 1 170px;padding:10px 12px;font-size:13px;border-right:1px solid var(--rule)}
+.steps b{display:block;font:16px Georgia,serif;font-weight:normal;color:var(--acc)}
+.how{background:var(--soft);padding:10px 14px;margin:12px 0;font-size:14px}
+.how b{font-weight:bold}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="small mut">Breltz Bags · working prototype · all figures on screen are sample data built from numbers quoted on the discovery call</p>
+<h1>Returns, traced back to the ad, the listing and the reason</h1>
+<div class="note"><b>The short version, in plain words.</b> Breltz loses money because customers get a bag that looks different from what they were shown (bigger, or a different colour), so they send it back. Today nobody can connect a return to the ad or listing that caused it, so the ads that cause the most returns also look like the best ads. This tool connects the dots, and then helps stop the mismatch before it happens.</div>
+<div class="steps"><div><b>1. Connect</b>Link each order to its ad, its return and the reason.</div><div><b>2. See</b>Show which ads and products really make money.</div><div><b>3. Fix</b>Correct what customers are told before they buy.</div><div><b>4. Catch</b>Answer doubts at the moment of return.</div></div>
+<nav id="nav">
+<a href="#monday" data-t="monday">1. Monday view</a>
+<a href="#claims" data-t="claims">2. Claim check</a>
+<a href="#flow" data-t="flow">3. Return flow</a>
+</nav>
+
+<section id="monday" class="hid">
+<h2>Monday view: return-adjusted results</h2>
+<p class="mut">Screen for the Monday meeting. Instead of “I think it’s sizing” or “I think it’s COD”, everyone looks at the same numbers.</p>
+<div class="how"><b>How to read this page.</b> <b>ROAS</b> means rupees of sales for every rupee spent on an ad. <b>Meta ROAS</b> counts a sale the moment it is placed, even if the bag later comes back. <b>Net ROAS</b> takes returned orders out, so it shows what the ad really earned. Top boxes are the health of the business. The table is the ads. The bars say why people return.</div>
+<div class="kp">
+<div><b>21.6%</b><span class="small mut">Website customer returns<br>target below 12%</span></div>
+<div><b>6.3%</b><span class="small mut">Website orders refused at the door<br>(cash on delivery, tracked separately)</span></div>
+<div><b>78%</b><span class="small mut">Returned Commuter bags that came back unused<br>(so the bag isn’t faulty)</span></div>
+<div><b>412</b><span class="small mut">Commuter bags on the road back<br>while the website shows low stock</span></div>
+</div>
+
+<h3>Ads: what Meta says vs what is left after returns</h3>
+<div class="tw"><table>
+<tr><th>Ad</th><th>Product</th><th class="n">Meta ROAS</th><th class="n">Return rate</th><th class="n">Net ROAS</th><th>Top return reason (tagged)</th></tr>
+<tr><td>Riya, “what’s in my bag” UGC</td><td>Commuter 28L</td><td class="n">5.0</td><td class="n bad">40%</td><td class="n">3.0</td><td>Laptop/lunchbox didn’t fit like video</td></tr>
+<tr><td>Carousel “Fits up to 16-inch”</td><td>Commuter 28L</td><td class="n">4.5</td><td class="n bad">36%</td><td class="n">2.9</td><td>16" MacBook tight, zip strains</td></tr>
+<tr><td>Ananya, Goa sunset reel</td><td>Commuter Dusty Rose</td><td class="n">4.1</td><td class="n bad">46%</td><td class="n bad">2.2</td><td>Colour more brown than shown</td></tr>
+<tr><td>Static catalogue, studio shots</td><td>Commuter (all)</td><td class="n">2.6</td><td class="n good">10%</td><td class="n">2.3</td><td>Mixed, no dominant reason</td></tr>
+<tr><td>WhatsApp broadcast to repeat buyers</td><td>School bags</td><td class="n">3.0</td><td class="n good">3%</td><td class="n good">2.9</td><td>n/a</td></tr>
+</table></div>
+<p class="small mut">Net ROAS = Meta ROAS × (1 − return rate). Pickup cost (₹140–180 per return), checking and repacking, and bags sold at 40% off as seconds come on top, so the real gap is wider. <b>Look at the Ananya reel:</b> Meta ranks it above the plain product-photo ad, but after returns it earns less.</p>
+
+<div class="two">
+<div>
+<h3>Why customers return Commuter 28L (website)</h3>
+<div class="bar"><span class="l">Size / laptop fit vs expectation</span><i style="width:140px"></i><span class="v">38%</span></div>
+<div class="bar"><span class="l">Colour differs from photos</span><i style="width:80px"></i><span class="v">21%</span></div>
+<div class="bar"><span class="l">Ordered two colours, kept one</span><i style="width:62px"></i><span class="v">16%</span></div>
+<div class="bar"><span class="l">Damaged or wrong item</span><i style="width:30px"></i><span class="v">6%</span></div>
+<div class="bar"><span class="l">Other / untagged</span><i style="width:73px"></i><span class="v">19%</span></div>
+<p class="small mut">Replaces the “Didn’t like the product” dropdown (today more than half of answers).</p>
+</div>
+<div>
+<h3>Cohorts</h3>
+<div class="tw"><table style="min-width:0">
+<tr><th>Customer type</th><th class="n">Return rate</th></tr>
+<tr><td>First-time, prepaid</td><td class="n">26%</td></tr>
+<tr><td>First-time, discount code</td><td class="n bad">31%</td></tr>
+<tr><td>Same bag, 2 colours in cart</td><td class="n bad">48%</td></tr>
+<tr><td>Repeat customer</td><td class="n good">7%</td></tr>
+</table></div>
+</div>
+</div>
+<div class="note small"><b>Decision this screen supports:</b> hold budget on the Riya ad but re-cut it with the real laptop size on screen; pause the Ananya reel as a paid ad until the colour is corrected; keep growth, change which ads carry it.</div>
+</section>
+
+<section id="claims" class="hid">
+<h2>Claim check: before an ad or listing goes live</h2>
+<p class="mut">Screen for the marketing and product teams. Each bag gets one “truth sheet” with its real size, laptop fit and colour. Every ad, influencer brief and Amazon or Myntra listing is checked against it before it goes live. Today nobody on the product side sees ad copy, which is how “16-inch” got into an ad.</p>
+<div class="tw"><table style="min-width:0">
+<tr><th>Commuter 28L truth sheet</th><th></th></tr>
+<tr><td>Capacity</td><td>28 L (v1 was 30 L)</td></tr>
+<tr><td>Laptop</td><td>Up to 15.6", 16" is a tight fit</td></tr>
+<tr><td>Dimensions</td><td>Shown on a person, not only in cm</td></tr>
+<tr><td>Sage Green / Dusty Rose</td><td>Studio swatch, daylight reference</td></tr>
+</table></div>
+
+<h3>Flags found this week</h3>
+<div class="chk"><span class="st bad">MISMATCH</span> Agency carousel overlay says “Fits up to 16-inch”. Truth sheet says 15.6". Overlay was changed in March, returns rose from April. <span class="mut">Fix: change copy, or say “15.6", 16" fits snugly”.</span></div>
+<div class="chk"><span class="st bad">MISMATCH</span> Myntra listing for Commuter still shows the old photos with the zip-in sleeve and a 30 L title. Myntra has the highest return rate (31%). <span class="mut">Fix: raise the category-team ticket today; track it until closed.</span></div>
+<div class="chk"><span class="st bad">COLOUR RISK</span> Ananya reel (filtered, golden hour) runs as a paid Dusty Rose ad. <span class="mut">Fix: add a daylight swatch card to the last 2 seconds, or stop paid use.</span></div>
+<div class="chk"><span class="st bad">SCALE RISK</span> Riya video shows a 13" laptop plus lunchbox, jacket and bottle on a petite creator. <span class="mut">Fix: pin a comment and caption with the real laptop size; brief next creators with a fixed “what actually fits” list.</span></div>
+<div class="how"><b>Why this matters:</b> each red flag below is something a customer was shown that the bag could not live up to. Fixing them costs very little and goes straight at the biggest return reasons.</div>
+<div class="chk"><span class="st good">OK</span> Amazon listing: size-comparison image, 2,400 reviews. Copy this layout to the website product page (return rate 13–14% vs 21–22%).</div>
+</section>
+
+<section id="flow" class="hid">
+<h2>Return flow: ask better, and save the return that’s a misunderstanding</h2>
+<p class="mut">Screen for the customer. Click through it. Today the customer picks from a dropdown where most choose “Didn’t like the product”, which tells Breltz nothing. This asks a few specific questions instead, and stores each answer against the order, so the Monday page fills itself in.</p>
+<div class="how"><b>Two wins at once:</b> Breltz learns the real reason, and some customers are saved. For example, someone who thinks the laptop doesn’t fit may just be using the wrong compartment. Someone with a 16-inch laptop is told honestly, and offered an exchange.</div>
+<div class="phone" id="ph"></div>
+<p class="small mut" style="text-align:center;margin-top:10px">Customer-facing screen, order BRZ-10482 · Commuter 28L Black</p>
+</section>
+</div>
+
+<script>
+var T=["monday","claims","flow"];
+function show(){
+  var h=(location.hash||"#monday").slice(1); if(T.indexOf(h)<0)h="monday";
+  T.forEach(function(t){document.getElementById(t).className=(t===h)?"":"hid"});
+  document.querySelectorAll("#nav a").forEach(function(a){a.className=a.dataset.t===h?"on":""});
+}
+window.addEventListener("hashchange",show);show();
+
+var ph=document.getElementById("ph"),pick="";
+function s1(){
+  ph.innerHTML='<h3>What’s going on with your bag?</h3><p class="small mut">This helps us fix it. Takes 20 seconds.</p>'+
+  ['Laptop doesn’t fit properly','Smaller than I expected','Colour looks different','Ordered two, returning one','Something else'].map(function(x){return '<button class="opt" onclick="s2(this.textContent)">'+x+'</button>'}).join('');
+}
+function s2(r){
+  pick=r;
+  if(r.indexOf('Laptop')===0){
+    ph.innerHTML='<h3>Which laptop do you have?</h3>'+['13–14 inch','15.6 inch','16 inch (MacBook Pro)'].map(function(x){return '<button class="opt" onclick="s3(this.textContent)">'+x+'</button>'}).join('');
+  } else if(r.indexOf('Colour')===0){
+    ph.innerHTML='<h3>Which colour did you get?</h3>'+['Sage Green','Dusty Rose','Other'].map(function(x){return '<button class="opt" onclick="done()">'+x+'</button>'}).join('');
+  } else done();
+}
+function s3(l){
+  if(l.indexOf('16')===0){
+    ph.innerHTML='<h3>A 16" laptop is a tight fit</h3><p class="small">This bag is made for up to 15.6". We’d rather tell you straight. Want to swap for the Commuter 30 or return it?</p><button class="btn" onclick="done()">Exchange</button><button class="btn alt" onclick="done()">Continue return</button>';
+  } else {
+    ph.innerHTML='<h3>It should fit</h3><p class="small">Your laptop goes in the padded back compartment, the one against your back. Most people use the front pocket first. Here’s a 15-second clip.</p><div style="height:90px;background:var(--soft);display:flex;align-items:center;justify-content:center" class="small mut">[ how to pack it: video ]</div><button class="btn" onclick="done()">That worked, keep it</button><button class="btn alt" onclick="done()">Still want to return</button>';
+  }
+}
+function done(){
+  ph.innerHTML='<h3>Thanks, noted</h3><p class="small">Saved against order BRZ-10482: “'+pick+'”.</p><p class="small mut">Behind the scenes: tagged to the ad, product, colour and QC grade. Free pickup is booked if you continue.</p><button class="btn alt" onclick="s1()">Start again</button>';
+}
+s1();
+</script>
+</body>
+</html>
